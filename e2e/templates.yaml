@@ -1,0 +1,85 @@
+appId: ${APP_ID}
+name: Create, reuse, preview and retain a template
+---
+- evalScript: ${output.runId = Date.now()}
+- evalScript: ${output.templateName = "Smoke " + output.runId}
+- evalScript: ${output.recipient = "preview-" + output.runId + "@example.com"}
+- launchApp:
+    stopApp: true
+- assertVisible: Templates
+- tapOn: New
+- scrollUntilVisible:
+    element: Start With an Example
+- tapOn: Start With an Example
+- scrollUntilVisible:
+    element:
+      id: template-name
+    direction: UP
+- tapOn:
+    id: template-name
+- eraseText: 12
+- inputText: ${output.templateName}
+- tapOn: Details
+- scrollUntilVisible:
+    element: Save Template
+- tapOn: Save Template
+- assertVisible: ${output.templateName}.*
+- tapOn: ${output.templateName}.*
+- tapOn: Edit Template
+- assertVisible: Edit Template
+- tapOn:
+    id: template-subject
+- eraseText: 12
+- inputText: Updated daily subject
+- tapOn: Details
+- scrollUntilVisible:
+    element: Save Template
+- tapOn: Save Template
+- assertVisible: .*Updated daily subject.*
+- tapOn: Use Template
+- assertNotVisible:
+    id: recipient-Cc
+- tapOn: Cc / Bcc
+- assertVisible:
+    id: recipient-Cc
+- assertVisible:
+    id: recipient-Bcc
+- tapOn: Hide Cc / Bcc
+- tapOn:
+    id: recipient-To
+- inputText: ${output.recipient}
+- tapOn: Recipients
+- tapOn: Add to To
+- scrollUntilVisible:
+    element:
+      id: variable-name
+- tapOn:
+    id: variable-name
+- inputText: Taylor
+- pressKey: Enter
+- scrollUntilVisible:
+    element:
+      id: variable-update
+- tapOn:
+    id: variable-update
+- inputText: Everything is ready.
+- pressKey: Enter
+- scrollUntilVisible:
+    element: Preview Email
+- tapOn: Preview Email
+- assertVisible: Preview
+- assertVisible: .*${output.recipient}.*
+- assertVisible: .*Updated daily subject.*
+- assertVisible: HTML email preview
+- assertVisible: .*Hi Taylor.*
+- assertVisible: .*Everything is ready.*
+- stopApp
+- launchApp
+- assertVisible: ${output.templateName}.*
+- tapOn: Settings
+- tapOn: Saved Recipients
+- assertVisible: .*${output.recipient}.*
+- tapOn: Remove ${output.recipient}
+- assertVisible: Remove saved recipient.*
+- tapOn: Remove
+- assertNotVisible: .*${output.recipient}.*
